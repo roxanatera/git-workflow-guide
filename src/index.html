@@ -1,0 +1,368 @@
+@"
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Workflow Guide - Branching Strategy</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📋 Git Workflow Guide</h1>
+            <div class="nav-links">
+                <a href="#branching">Branching</a>
+                <a href="#commits">Commits</a>
+                <a href="#pull-requests">Pull Requests</a>
+                <a href="#best-practices">Best Practices</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Professional Git Workflow</h1>
+            <p class="subtitle">Learn branching strategies, semantic commits, and structured pull requests</p>
+            <div class="hero-badges">
+                <span class="badge">Git Flow</span>
+                <span class="badge">GitHub Flow</span>
+                <span class="badge">Conventional Commits</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Branching Strategies Section -->
+        <section id="branching" class="section">
+            <h2>🌿 Branching Strategies</h2>
+            
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h3>Git Flow</h3>
+                    <div class="branch-visual">
+                        <div class="branch main">main</div>
+                        <div class="branch develop">develop</div>
+                        <div class="branch feature">feature/*</div>
+                        <div class="branch release">release/*</div>
+                        <div class="branch hotfix">hotfix/*</div>
+                    </div>
+                    <p>Ideal para proyectos con releases programados y múltiples versiones en producción.</p>
+                    <ul class="branch-list">
+                        <li><strong>main:</strong> Código en producción</li>
+                        <li><strong>develop:</strong> Integración de features</li>
+                        <li><strong>feature/*:</strong> Nuevas funcionalidades</li>
+                        <li><strong>release/*:</strong> Preparación de releases</li>
+                        <li><strong>hotfix/*:</strong> Correcciones urgentes</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-card">
+                    <h3>GitHub Flow</h3>
+                    <div class="branch-visual simple">
+                        <div class="branch main">main</div>
+                        <div class="branch feature">feature/*</div>
+                    </div>
+                    <p>Workflow simple y ágil, ideal para deployment continuo.</p>
+                    <ul class="branch-list">
+                        <li><strong>main:</strong> Siempre deployable</li>
+                        <li><strong>feature/*:</strong> Todas las ramas salen de main</li>
+                        <li>Pull Request → Review → Merge → Deploy</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Semantic Commits Section -->
+        <section id="commits" class="section">
+            <h2>💬 Conventional Commits</h2>
+            <p class="section-intro">Commits semánticos que generan changelogs automáticos y comunican cambios claramente.</p>
+            
+            <div class="commit-types">
+                <div class="commit-card feat">
+                    <div class="commit-header">
+                        <span class="commit-type">feat</span>
+                        <span class="commit-desc">Nueva funcionalidad</span>
+                    </div>
+                    <code>feat(auth): add OAuth2 login integration</code>
+                </div>
+
+                <div class="commit-card fix">
+                    <div class="commit-header">
+                        <span class="commit-type">fix</span>
+                        <span class="commit-desc">Corrección de bugs</span>
+                    </div>
+                    <code>fix(api): resolve null pointer exception in user service</code>
+                </div>
+
+                <div class="commit-card docs">
+                    <div class="commit-header">
+                        <span class="commit-type">docs</span>
+                        <span class="commit-desc">Documentación</span>
+                    </div>
+                    <code>docs(readme): update installation instructions</code>
+                </div>
+
+                <div class="commit-card style">
+                    <div class="commit-header">
+                        <span class="commit-type">style</span>
+                        <span class="commit-desc">Formato y estilo</span>
+                    </div>
+                    <code>style(css): format according to style guide</code>
+                </div>
+
+                <div class="commit-card refactor">
+                    <div class="commit-header">
+                        <span class="commit-type">refactor</span>
+                        <span class="commit-desc">Refactorización</span>
+                    </div>
+                    <code>refactor(auth): simplify token validation logic</code>
+                </div>
+
+                <div class="commit-card test">
+                    <div class="commit-header">
+                        <span class="commit-type">test</span>
+                        <span class="commit-desc">Tests</span>
+                    </div>
+                    <code>test(user): add unit tests for user registration</code>
+                </div>
+
+                <div class="commit-card chore">
+                    <div class="commit-header">
+                        <span class="commit-type">chore</span>
+                        <span class="commit-desc">Mantenimiento</span>
+                    </div>
+                    <code>chore(deps): update dependencies to latest versions</code>
+                </div>
+
+                <div class="commit-card perf">
+                    <div class="commit-header">
+                        <span class="commit-type">perf</span>
+                        <span class="commit-desc">Performance</span>
+                    </div>
+                    <code>perf(db): optimize database query performance</code>
+                </div>
+            </div>
+
+            <div class="commit-structure">
+                <h3>Estructura de un Commit</h3>
+                <div class="code-block">
+                    <code>&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+                    
+&lt;body&gt;
+
+&lt;footer&gt;</code>
+                </div>
+                <p><strong>Ejemplo completo:</strong></p>
+                <div class="code-block">
+                    <code>feat(authentication): add two-factor authentication
+
+Implement 2FA using TOTP (Time-based One-Time Password).
+Users can now enable 2FA in their security settings.
+
+Closes #123
+Breaking Change: Auth API v1 deprecated</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pull Requests Section -->
+        <section id="pull-requests" class="section">
+            <h2>🔀 Pull Request Workflow</h2>
+            
+            <div class="pr-timeline">
+                <div class="pr-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Crear Branch</h3>
+                        <code>git checkout -b feature/new-dashboard</code>
+                    </div>
+                </div>
+
+                <div class="pr-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Desarrollar y Commitear</h3>
+                        <code>git add .<br>git commit -m "feat(dashboard): add analytics widget"</code>
+                    </div>
+                </div>
+
+                <div class="pr-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Push a Remote</h3>
+                        <code>git push origin feature/new-dashboard</code>
+                    </div>
+                </div>
+
+                <div class="pr-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Crear Pull Request</h3>
+                        <p>En GitHub: Compare & Pull Request</p>
+                    </div>
+                </div>
+
+                <div class="pr-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Code Review</h3>
+                        <p>Team review y aprobación</p>
+                    </div>
+                </div>
+
+                <div class="pr-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Merge to Main</h3>
+                        <code>git checkout main<br>git merge feature/new-dashboard</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pr-template">
+                <h3>PR Template Ejemplo</h3>
+                <div class="code-block">
+                    <pre>## Descripción
+Breve descripción de los cambios realizados.
+
+## Tipo de cambio
+- [ ] Bug fix
+- [x] Nueva feature
+- [ ] Breaking change
+- [ ] Documentación
+
+## Testing
+- [x] Tests unitarios pasados
+- [x] Tests de integración pasados
+- [x] Testing manual completado
+
+## Screenshots
+(si aplica)
+
+## Checklist
+- [x] Código sigue style guide
+- [x] Self-review realizado
+- [x] Documentación actualizada
+- [x] No genera warnings</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices Section -->
+        <section id="best-practices" class="section">
+            <h2>✨ Best Practices</h2>
+            
+            <div class="best-practices-grid">
+                <div class="practice-card">
+                    <h3>🎯 Commits Atómicos</h3>
+                    <p>Cada commit debe representar un cambio lógico único y completo.</p>
+                    <div class="example good">
+                        <span class="label">✅ Bueno</span>
+                        <code>feat(auth): add login validation</code>
+                    </div>
+                    <div class="example bad">
+                        <span class="label">❌ Malo</span>
+                        <code>update stuff and fix things</code>
+                    </div>
+                </div>
+
+                <div class="practice-card">
+                    <h3>🔄 Pull Requests Pequeños</h3>
+                    <p>PRs más pequeños son más fáciles de revisar y tienen menos conflictos.</p>
+                    <ul>
+                        <li>Máximo 400 líneas de código</li>
+                        <li>Un objetivo claro</li>
+                        <li>Fácil de revertir si es necesario</li>
+                    </ul>
+                </div>
+
+                <div class="practice-card">
+                    <h3>📝 Descripciones Claras</h3>
+                    <p>Commits y PRs deben explicar QUÉ y POR QUÉ, no solo cómo.</p>
+                    <ul>
+                        <li>Contexto del cambio</li>
+                        <li>Problema que resuelve</li>
+                        <li>Links a issues relacionados</li>
+                    </ul>
+                </div>
+
+                <div class="practice-card">
+                    <h3>🧪 Tests Antes de Merge</h3>
+                    <p>Siempre ejecutar tests antes de hacer merge.</p>
+                    <ul>
+                        <li>Tests unitarios</li>
+                        <li>Tests de integración</li>
+                        <li>CI/CD pipelines pasados</li>
+                    </ul>
+                </div>
+
+                <div class="practice-card">
+                    <h3>🔐 Proteger Main Branch</h3>
+                    <p>Configurar reglas de protección en la rama principal.</p>
+                    <ul>
+                        <li>Require pull request reviews</li>
+                        <li>Require status checks</li>
+                        <li>No direct pushes to main</li>
+                    </ul>
+                </div>
+
+                <div class="practice-card">
+                    <h3>🗑️ Limpiar Branches</h3>
+                    <p>Eliminar branches después del merge.</p>
+                    <code>git branch -d feature/old-feature<br>git push origin --delete feature/old-feature</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Commands Reference -->
+        <section id="commands" class="section">
+            <h2>⌨️ Comandos Útiles</h2>
+            
+            <div class="commands-grid">
+                <div class="command-group">
+                    <h3>Branching</h3>
+                    <code>git branch feature/new-feature</code>
+                    <code>git checkout feature/new-feature</code>
+                    <code>git checkout -b feature/quick-create</code>
+                    <code>git branch -d feature/old-feature</code>
+                </div>
+
+                <div class="command-group">
+                    <h3>Commits</h3>
+                    <code>git add .</code>
+                    <code>git commit -m "type(scope): message"</code>
+                    <code>git commit --amend</code>
+                    <code>git log --oneline --graph</code>
+                </div>
+
+                <div class="command-group">
+                    <h3>Remote</h3>
+                    <code>git push origin feature/branch</code>
+                    <code>git pull origin main</code>
+                    <code>git fetch origin</code>
+                    <code>git remote -v</code>
+                </div>
+
+                <div class="command-group">
+                    <h3>Merge & Rebase</h3>
+                    <code>git merge feature/branch</code>
+                    <code>git rebase main</code>
+                    <code>git cherry-pick &lt;commit-hash&gt;</code>
+                    <code>git merge --squash feature/branch</code>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Git Workflow Guide - Proyecto DevOps Portfolio</p>
+            <p>Desarrollado por Julia | <a href="https://github.com/roxanatera/git-workflow-guide" target="_blank">Ver en GitHub</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+"@ | Out-File -FilePath "src\index.html" -Encoding utf8
